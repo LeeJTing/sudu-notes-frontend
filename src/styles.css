@@ -1,0 +1,101 @@
+:root {
+  --bs-body-bg: #f4f8f6;
+  --bs-body-color: #172c27;
+  --bs-border-color: #dce7e1;
+  --bs-secondary-color: #4f645d;
+  --ink: #16352b;
+  --green: #17634d;
+  --muted: #50655d;
+}
+
+.workspace-width { max-width: 1140px; }
+
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: 0.7rem;
+  background: var(--green);
+}
+
+.brand-icon span {
+  width: 0.95rem;
+  height: 1.12rem;
+  border: 1.5px solid #fff;
+  border-radius: 0.2rem;
+  background: linear-gradient(#fff, #fff) center 42% / 55% 1px no-repeat,
+              linear-gradient(#fff, #fff) center 65% / 55% 1px no-repeat;
+}
+
+.brand-name { font-size: 1.17rem; font-weight: 700; }
+
+.display-title {
+  color: var(--ink);
+  font-size: clamp(2rem, 3.5vw, 2.85rem);
+  font-weight: 720;
+  letter-spacing: -0.045em;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 1rem;
+  box-shadow: 0 3px 14px rgb(22 53 43 / 4%);
+}
+
+.panel-title { font-size: 1.1rem; font-weight: 700; }
+.editor-title { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em; }
+.note-count { color: var(--muted); font-size: 0.875rem; }
+.note-list { max-height: 28rem; overflow-y: auto; }
+
+.note-item {
+  display: grid;
+  width: 100%;
+  gap: 0.2rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 0.63rem;
+  text-align: left;
+  background: transparent;
+  color: var(--ink);
+}
+
+.note-item:hover { background: #f4f8f6; }
+.note-item-active, .note-item-active:hover { background: #e7f4ed; border-color: #c1e0d0; }
+.note-item time, .note-preview { color: var(--muted); font-size: 0.875rem; }
+.note-item:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+
+.form-label { font-size: 0.95rem; font-weight: 650; }
+.form-control { background-color: #fafcfb; padding: 0.68rem 0.8rem; }
+.form-control:focus { background-color: #fff; border-color: #388568; box-shadow: 0 0 0 0.2rem #d9efe5; }
+.note-content { min-height: 12rem; }
+.editor-actions { border-top: 1px solid var(--bs-border-color); margin-top: 1.5rem; padding-top: 1.2rem; }
+
+.btn {
+  --bs-btn-padding-x: 1rem;
+  --bs-btn-padding-y: 0.55rem;
+  --bs-btn-font-weight: 650;
+  --bs-btn-border-radius: 0.6rem;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--green);
+  --bs-btn-border-color: var(--green);
+  --bs-btn-hover-bg: #104b3a;
+  --bs-btn-hover-border-color: #104b3a;
+  --bs-btn-active-bg: #104b3a;
+  --bs-btn-active-border-color: #104b3a;
+  --bs-btn-focus-shadow-rgb: 23, 99, 77;
+  --bs-btn-disabled-bg: var(--green);
+  --bs-btn-disabled-border-color: var(--green);
+}
+
+.feedback { color: var(--green); }
+.delete-dialog { width: min(28rem, calc(100% - 2rem)); color: var(--ink); }
+.delete-dialog::backdrop { background: rgb(14 33 28 / 45%); }

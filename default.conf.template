@@ -1,0 +1,15 @@
+server {
+    listen ${PORT};
+    root /usr/share/nginx/html;
+    index index.html;
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=10s;
+
+    location /api/ {
+        set $notes_api "http://${NOTES_API_UPSTREAM}";
+        proxy_pass $notes_api$request_uri;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
